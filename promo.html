@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TapApp CRM — управление мобильными приложениями и аналитика подписок</title>
-<meta name="description" content="TapApp CRM: трекинг установок, аналитика подписок (LTV, payback, churn), управление доменами и трафиком, App Store Connect, real-time дашборды.">
+<title>TapApp CRM — mobile app management and subscription analytics</title>
+<meta name="description" content="TapApp CRM: install tracking, subscription analytics (LTV, payback, churn), domain and traffic management, App Store Connect, real-time dashboards.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script defer src="https://vibemetrics.click/tracker.js" data-site-id="tapapp-click" data-site-key="PGC_7GL6bBhw0snhXgUqJeNIL7eUx3YPZPMif8nGccw"></script>
 <style>
@@ -19,9 +19,11 @@ header{position:sticky;top:0;background:rgba(14,17,24,.9);backdrop-filter:blur(8
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:700;font-size:1.1rem;letter-spacing:.02em}
 .logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:12px}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.demo{background:var(--accent2);color:#08221a}
 .hero{padding:88px 0 64px;text-align:center}
 .hero h1{font-size:clamp(1.8rem,4.5vw,2.9rem);line-height:1.2;margin:0 0 18px;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--accent)}
@@ -43,77 +45,81 @@ ul.feat li{background:var(--bg2);border:1px solid var(--line);border-radius:10px
 ul.feat li b{color:var(--text);display:block;margin-bottom:2px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
 footer a{color:var(--accent);text-decoration:none}
+@media(max-width:560px){.nav-links{gap:8px}.btn{padding:9px 14px;font-size:.88rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <div class="logo">Tap<span>App</span> CRM</div>
-    <a class="btn" href="#features">Возможности</a>
+    <div class="nav-links">
+      <a class="btn ghost" href="#features">Features</a>
+      <a class="btn demo" href="/login">Demo</a>
+    </div>
   </div>
 </header>
 
 <div class="hero wrap">
-  <h1>Полный цикл мобильного приложения:<br><em>трафик, подписки, деньги</em> — в одной системе</h1>
-  <p>TapApp CRM связывает рекламные источники, установки, триалы и платежи в единой картине. Вы видите, откуда приходит трафик, какие подписки конвертируют и когда окупается каждая связка.</p>
+  <h1>The full mobile app lifecycle:<br><em>traffic, subscriptions, revenue</em> — in one platform</h1>
+  <p>TapApp CRM connects ad sources, installs, trials and payments into a single picture. See where your traffic comes from, which subscriptions convert and when every campaign pays back.</p>
   <div class="cta">
-    <a class="btn" href="#features">Смотреть возможности</a>
-    <a class="btn ghost" href="#how">Как это работает</a>
+    <a class="btn demo" href="/login">Try the demo</a>
+    <a class="btn ghost" href="#how">How it works</a>
   </div>
 </div>
 
 <section id="features">
   <div class="wrap">
-    <h2>Что внутри</h2>
-    <p class="lead">Все модули работают на одном хранилище данных — без выгрузок между таблицами и ручной сверки.</p>
+    <h2>What's inside</h2>
+    <p class="lead">All modules run on one data store — no exports between spreadsheets and no manual reconciliation.</p>
     <div class="grid">
-      <div class="card"><span class="ico">📊</span><h3>Аналитика подписок</h3><p>Триалы, продления, отмены и возвраты. Воронка от установки до платящей подписки, revenue и refunds по дням и источникам.</p></div>
-      <div class="card"><span class="ico">📈</span><h3>Cohort LTV и payback</h3><p>LTV по когортам установок, срок окупаемости трафика (payback), churn и возвраты в разрезе стран, кампаний и креативов.</p></div>
-      <div class="card"><span class="ico">🔗</span><h3>Tracking links и postbacks</h3><p>Трекинг-ссылки с UTM-разметкой, автоматические postbacks в сети, лог кликов и установок с привязкой к платежам.</p></div>
-      <div class="card"><span class="ico">🧱</span><h3>Paywalls</h3><p>Управление пейволами, аналитика показов и конверсий, тестирование вариантов и очистка данных по запросу.</p></div>
-      <div class="card"><span class="ico">🌐</span><h3>Домены и tunnels</h3><p>Массовое управление доменами: подключение, SSL, history, блокировки и блэклисты, мастер быстрого добавления.</p></div>
-      <div class="card"><span class="ico">🛡</span><h3>Модерация трафика</h3><p>Чёрные списки, блокировка паблишеров и источников, контроль качества трафика до оплаты за клики.</p></div>
+      <div class="card"><span class="ico">📊</span><h3>Subscription analytics</h3><p>Trials, renewals, cancellations and refunds. The funnel from install to paying subscription, revenue and refunds by day and by source.</p></div>
+      <div class="card"><span class="ico">📈</span><h3>Cohort LTV and payback</h3><p>LTV by install cohort, traffic payback period, churn and refunds broken down by country, campaign and creative.</p></div>
+      <div class="card"><span class="ico">🔗</span><h3>Tracking links and postbacks</h3><p>Tracking links with UTM tags, automatic postbacks to networks, click and install logs linked to payments.</p></div>
+      <div class="card"><span class="ico">🧱</span><h3>Paywalls</h3><p>Manage paywalls, analyze impressions and conversions, test variants and clean up data on demand.</p></div>
+      <div class="card"><span class="ico">🌐</span><h3>Domains and tunnels</h3><p>Bulk domain management: connection, SSL, history, blocks and blocklists, plus a quick-add wizard.</p></div>
+      <div class="card"><span class="ico">🛡</span><h3>Traffic moderation</h3><p>Blacklists, publisher and source blocking, traffic quality control before you pay for clicks.</p></div>
     </div>
   </div>
 </section>
 
 <section id="how" style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Как это работает</h2>
-    <p class="lead">Четыре шага от покупки трафика до решения «куда лить дальше».</p>
+    <h2>How it works</h2>
+    <p class="lead">Four steps from buying traffic to deciding where to scale next.</p>
     <div class="grid">
-      <div class="card"><span class="ico">1️⃣</span><h3>Подключаете источник</h3><p>Регистрируете домен, создаёте трекинг-ссылки и раздаёте их рекламным сетям. Клики и установки логируются автоматически.</p></div>
-      <div class="card"><span class="ico">2️⃣</span><h3>Получаете события</h3><p>Installs, триалы, подписки, продления и refunds приходят в систему в реальном времени — включая App Store Connect.</p></div>
-      <div class="card"><span class="ico">3️⃣</span><h3>Смотрите сквозную аналитику</h3><p>Дашборд показывает LTV, payback, churn и воронку по каждой кампании — без выгрузок в Excel.</p></div>
-      <div class="card"><span class="ico">4️⃣</span><h3>Управляете в один клик</h3><p>Отключаете неэффективные источники, блокируете плохие паблишеры, меняете пейволы — всё из интерфейса.</p></div>
+      <div class="card"><span class="ico">1️⃣</span><h3>Connect a source</h3><p>Register a domain, create tracking links and share them with ad networks. Clicks and installs are logged automatically.</p></div>
+      <div class="card"><span class="ico">2️⃣</span><h3>Receive events</h3><p>Installs, trials, subscriptions, renewals and refunds arrive in real time — including data from App Store Connect.</p></div>
+      <div class="card"><span class="ico">3️⃣</span><h3>See end-to-end analytics</h3><p>The dashboard shows LTV, payback, churn and the funnel for every campaign — no Excel exports needed.</p></div>
+      <div class="card"><span class="ico">4️⃣</span><h3>Manage in one click</h3><p>Turn off underperforming sources, block bad publishers and change paywalls — all from the interface.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Дополнительно в системе</h2>
-    <p class="lead">Инструменты, которые обычно приходится собирать из трёх разных сервисов.</p>
+    <h2>Also in the platform</h2>
+    <p class="lead">Tools you would normally have to assemble from three different services.</p>
     <ul class="feat">
-      <li><b>Real-time дашборд</b>Обновления через WebSocket — события появляются без перезагрузки страницы.</li>
-      <li><b>App Store Connect</b>Интеграция с отчетами App Store: продажи, подписки, refund'ы подтягиваются сами.</li>
-      <li><b>Telegram-бот</b>Уведомления и ключевые события — прямо в чат команды.</li>
-      <li><b>Email-обработка</b>Автоматические ответы и шаблоны через IMAP-интеграцию.</li>
-      <li><b>Команды и роли</b>Разделение доступа по отделам: каждый видит своё.</li>
-      <li><b>Журнал событий</b>Полная история действий: кто, когда и что менял в системе.</li>
-      <li><b>Мониторинг</b>Статус серверов и сервисов, журнал ошибок, health-проверки.</li>
-      <li><b>База знаний</b>Внутренние инструкции и регламенты команды прямо в CRM.</li>
+      <li><b>Real-time dashboard</b>Updates over WebSocket — events appear without reloading the page.</li>
+      <li><b>App Store Connect</b>Integration with App Store reports: sales, subscriptions and refunds are pulled in automatically.</li>
+      <li><b>Telegram bot</b>Notifications and key events delivered straight to your team's chat.</li>
+      <li><b>Email processing</b>Automatic replies and templates via IMAP integration.</li>
+      <li><b>Teams and roles</b>Access divided by department: everyone sees only what they need.</li>
+      <li><b>Activity log</b>Full history of actions: who changed what and when.</li>
+      <li><b>Monitoring</b>Server and service status, error log and health checks.</li>
+      <li><b>Knowledge base</b>Internal guides and team processes right inside the CRM.</li>
     </ul>
   </div>
 </section>
 
 <section style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Для кого</h2>
+    <h2>Who it's for</h2>
     <div class="grid">
-      <div class="card"><h3>Медиабайеры</h3><p>Видите окупаемость каждой связки сеть → домен → пейвол в день запуска, а не через месяц отчётов.</p></div>
-      <div class="card"><h3>Продукт-менеджеры</h3><p>Cohort LTV, retention подписок и funnel по вариантам пейволов — решения на данных, не на ощущениях.</p></div>
-      <div class="card"><h3>Команды-соло</h3><p>Вся операционка — домены, блокировки, пейволы, статистика — в одном окне вместо пяти сервисов.</p></div>
+      <div class="card"><h3>Media buyers</h3><p>See the payback of every network → domain → paywall chain on launch day, not a month later.</p></div>
+      <div class="card"><h3>Product managers</h3><p>Cohort LTV, subscription retention and paywall-variant funnels — decisions based on data, not guesses.</p></div>
+      <div class="card"><h3>Solo teams</h3><p>All operations — domains, blocks, paywalls and analytics — in one window instead of five services.</p></div>
     </div>
   </div>
 </section>
@@ -121,18 +127,18 @@ footer a{color:var(--accent);text-decoration:none}
 <section>
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>1</b><span>система вместо набора таблиц</span></div>
-      <div class="stat"><b>RT</b><span>real-time события без перезагрузки</span></div>
-      <div class="stat"><b>24/7</b><span>сбор данных и мониторинг</span></div>
+      <div class="stat"><b>1</b><span>platform instead of a pile of spreadsheets</span></div>
+      <div class="stat"><b>RT</b><span>real-time events without reloads</span></div>
+      <div class="stat"><b>24/7</b><span>data collection and monitoring</span></div>
     </div>
     <div class="cta" style="margin-top:36px">
-      <a class="btn" href="#features">Узнать больше</a>
+      <a class="btn demo" href="/login">Open the demo</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">TapApp CRM — управление мобильными приложениями и аналитика подписок · <a href="/">tapapp.click</a></div>
+  <div class="wrap">TapApp CRM — mobile app management and subscription analytics · <a href="/">tapapp.click</a></div>
 </footer>
 </body>
 </html>

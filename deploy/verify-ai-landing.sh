@@ -9,7 +9,7 @@ grep -qF 'Алексей Соколов — AI и автоматизация б�
 grep -qF 'Меньше рутины' <<<"$body" || fail 'hero section'
 grep -qF 'Ручной работы' <<<"$body" || fail 'problems section'
 grep -qF 'Технологии, которые' <<<"$body" || fail 'services section'
-grep -qF 'Первый шаг' <<<"$body" || fail 'contact section'
+grep -qF 'ПЕРВЫЙ ШАГ' <<<"$body" || fail 'contact section'
 pass 'landing content'
 
 for spec in /ai-landing/assets/style.css:text/css /ai-landing/assets/script.js:javascript; do

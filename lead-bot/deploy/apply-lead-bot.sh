@@ -15,7 +15,7 @@ STAMP=$(date +%Y%m%d%H%M%S)
 
 echo "== 1/5 Service user and code =="
 id -u tapapp-lead >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin tapapp-lead
-install -d -m 750 -o tapapp-lead -g tapapp-lead "$INSTALL_DIR"
+install -d -m 755 -o tapapp-lead -g tapapp-lead "$INSTALL_DIR"
 install -m 750 -o tapapp-lead -g tapapp-lead "$BOT_DIR/server.py" "$INSTALL_DIR/server.py"
 install -m 644 -o tapapp-lead -g tapapp-lead "$BOT_DIR/admin-token-form.html" "$INSTALL_DIR/admin-token-form.html"
 /usr/bin/python3 -m py_compile "$INSTALL_DIR/server.py"

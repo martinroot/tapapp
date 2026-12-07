@@ -14,7 +14,13 @@ cp -a "$UNIT" "$UNIT.bak-$STAMP"
 
 echo "== Install unit with .env.tmp write permission =="
 install -m 644 "$REPO/lead-bot/deploy/tapapp-lead-bot.service" "$UNIT"
-grep -qF -- '-/etc/tapapp-lead-bot.env.tmp' "$UNIT"
+grep -qF '/etc/tapapp-lead-bot.env.tmp' "$UNIT"
+
+echo "== Ensure the temp file exists before systemd starts the unit =="
+ENV_FILE=/etc/tapapp-lead-bot.env
+touch "$ENV_FILE.tmp"
+chown tapapp-lead:tapapp-lead "$ENV_FILE.tmp"
+chmod 600 "$ENV_FILE.tmp"
 
 echo "== Restart relay =="
 systemctl daemon-reload

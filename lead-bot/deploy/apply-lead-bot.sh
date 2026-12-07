@@ -29,6 +29,11 @@ else
 fi
 chown tapapp-lead:tapapp-lead "$ENV_FILE"
 chmod 600 "$ENV_FILE"
+# ReadWritePaths needs this path to exist at unit start, otherwise
+# ProtectSystem=strict blocks save_env and the admin form returns 502.
+touch "$ENV_FILE.tmp"
+chown tapapp-lead:tapapp-lead "$ENV_FILE.tmp"
+chmod 600 "$ENV_FILE.tmp"
 
 echo "== 3/5 systemd =="
 install -m 644 "$BOT_DIR/deploy/tapapp-lead-bot.service" "$UNIT"

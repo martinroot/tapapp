@@ -236,6 +236,26 @@ class RelayTest(unittest.TestCase):
         self.assertEqual(self._read_env()["TELEGRAM_CHAT_ID"], FAKE_CHAT)
         self.assertTrue(any(path.endswith("/getUpdates?limit=10") for path, _ in FakeTelegram.calls))
 
+    def test_admin_json_api_saves_without_redirect(self):
+        form = urlencode({"token": "json-dummy-token", "chat_id": "888", "new_password": ""})
+        status, headers, body = self.request(
+            "POST", "/admin/lead-bot", form,
+            {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}, auth=True,
+        )
+        self.assertEqual(status, 200, body)
+        self.assertEqual(json.loads(body), {"ok": True})
+        self.assertEqual(self._read_env()["TELEGRAM_CHAT_ID"], "888")
+        self.assertNotIn("json-dummy-token", body)
+
+    def test_admin_json_api_detects_chat_id(self):
+        form = urlencode({"token": FAKE_TOKEN, "chat_id": "", "action": "detect"})
+        status, _, body = self.request(
+            "POST", "/admin/lead-bot", form,
+            {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}, auth=True,
+        )
+        self.assertEqual(status, 200, body)
+        self.assertEqual(json.loads(body), {"ok": True, "chat_id": FAKE_CHAT})
+
     def test_admin_form_rejects_wrong_password(self):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
         raw = base64.b64encode(b"admin:wrong").decode()

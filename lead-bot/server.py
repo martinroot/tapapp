@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import getpass
 import hashlib
 import hmac
 import html
@@ -399,23 +400,30 @@ code{{background:#f1f5f9;padding:2px 6px;border-radius:4px}}
 
     def _handle_admin(self, config: dict[str, str]) -> None:
         form = parse_qs(self._body_bytes().decode("utf-8", "replace"), keep_blank_values=True)
+        wants_json = "application/json" in self.headers.get("Accept", "")
         action = (form.get("action") or ["save"])[0]
         new_token = (form.get("token") or [""])[0].strip()
         new_chat = (form.get("chat_id") or [""])[0].strip()
         new_password = (form.get("new_password") or [""])[0].strip()
 
+        def error_page(message: str, status: int = 400):
+            if wants_json:
+                return self._json(status, {"error": message})
+            return self._render_admin(config, error=message)
+
         if action == "detect":
             token = new_token or config.get("TELEGRAM_BOT_TOKEN", "")
             if not token:
-                return self._render_admin(config, error="Сначала сохраните токен бота.")
+                return error_page("Сначала сохраните токен бота.")
             chat_id = detect_chat_id(self.server.app_telegram_base, token)
             if not chat_id:
-                return self._render_admin(
-                    config,
-                    error="Не удалось определить chat ID. Проверьте токен и нажмите Start в боте.",
-                    chat_id=new_chat,
+                return error_page(
+                    "Не удалось определить chat ID. Проверьте токен и нажмите Start в боте.",
+                    status=422,
                 )
             save_env(self.server.app_env_path, {"TELEGRAM_CHAT_ID": chat_id})
+            if wants_json:
+                return self._json(200, {"ok": True, "chat_id": chat_id})
             config = self._config()
             return self._render_admin(
                 config,
@@ -430,10 +438,12 @@ code{{background:#f1f5f9;padding:2px 6px;border-radius:4px}}
             updates["TELEGRAM_CHAT_ID"] = new_chat
         if new_password:
             if len(new_password) < 12:
-                return self._render_admin(config, error="Пароль должен быть не короче 12 символов.")
+                return error_page("Пароль должен быть не короче 12 символов.")
             updates["ADMIN_PASSWORD_HASH"] = hash_password(new_password)
         if updates:
             save_env(self.server.app_env_path, updates)
+        if wants_json:
+            return self._json(200, {"ok": True})
         return self._redirect("/admin/lead-bot?saved=1")
 
 
@@ -456,7 +466,7 @@ def create_server(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="TapApp lead → Telegram relay")
-    parser.add_argument("command", nargs="?", default="serve", choices=["serve", "hash-password", "init-env"])
+    parser.add_argument("command", nargs="?", default="serve", choices=["serve", "hash-password", "init-env", "set-admin-password"])
     parser.add_argument("--env-file", default=os.environ.get("LEAD_BOT_ENV_FILE", DEFAULT_ENV_PATH))
     parser.add_argument("--host", default=os.environ.get("LEAD_BOT_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("LEAD_BOT_PORT", "3010")))
@@ -482,6 +492,15 @@ def main() -> None:
         print(f"Created {args.env_file} (mode 0600)")
         if not args.password:
             print("ADMIN_PASSWORD=" + password, file=sys.stderr)
+        return
+
+    if args.command == "set-admin-password":
+        password = args.password or getpass.getpass("New admin password (min 12 chars): ")
+        if len(password) < 12:
+            print("Password must be at least 12 characters.", file=sys.stderr)
+            raise SystemExit(2)
+        save_env(args.env_file, {"ADMIN_PASSWORD_HASH": hash_password(password)})
+        print(f"Admin password hash updated in {args.env_file}")
         return
 
     server = create_server(

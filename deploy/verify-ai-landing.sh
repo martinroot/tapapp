@@ -22,7 +22,7 @@ for spec in /sokolov-landing-v2/assets/style.css:text/css /sokolov-landing-v2/as
 done
 pass 'landing assets'
 
-script_tmp=$(mktemp)
+script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
 curl -fsS "$BASE/sokolov-landing-v2/assets/script.js" -o "$script_tmp"
 node --check "$script_tmp" || fail 'script.js syntax'

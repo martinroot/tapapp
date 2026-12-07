@@ -15,13 +15,17 @@ if grep -qE '50 точек роста|Трафик и Ads|Внедрить →|�
 grep -qF 'https://mc.yandex.ru/metrika/tag.js?id=114933517' <<<"$body" || fail 'Yandex.Metrika loader'
 grep -qF "ym(114933517,'init'" <<<"$body" || fail 'Yandex.Metrika init'
 grep -qF 'mc.yandex.ru/watch/114933517' <<<"$body" || fail 'Yandex.Metrika noscript'
-grep -qF 'MAX — найти по номеру' <<<"$body" || fail 'MAX contact label'
+grep -qF 'Написать в Telegram' <<<"$body" || fail 'Telegram contact button'
+grep -qF 'Написать в MAX' <<<"$body" || fail 'MAX contact button'
 grep -qF '+7 (985) 858-49-24' <<<"$body" || fail 'MAX contact number'
+grep -qF 'Отправить</button>' <<<"$body" || fail 'simple form submit button'
+grep -qF 'telegram-logo.svg' <<<"$body" || fail 'Telegram logo reference'
+grep -qF 'max-logo.svg' <<<"$body" || fail 'MAX logo reference'
 grep -qF 'class="hero-proof"' <<<"$body" || fail '150+ trust line'
 grep -qF 'реализованных ИИ-сценариев, инструментов, скриптов и сервисов.' <<<"$body" || fail '150+ trust copy'
 pass 'landing content'
 
-for spec in /sokolov-landing-v8/assets/style.css:text/css /sokolov-landing-v8/assets/script.js:javascript /sokolov-landing-v8/assets/photo.jpg:image/jpeg; do
+for spec in /sokolov-landing-v9/assets/style.css:text/css /sokolov-landing-v9/assets/script.js:javascript /sokolov-landing-v9/assets/photo.jpg:image/jpeg /sokolov-landing-v9/assets/telegram-logo.svg:image/svg+xml /sokolov-landing-v9/assets/max-logo.svg:image/svg+xml; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"
@@ -32,7 +36,7 @@ pass 'landing assets'
 
 script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
-curl -fsS "$BASE/sokolov-landing-v8/assets/script.js" -o "$script_tmp"
+curl -fsS "$BASE/sokolov-landing-v9/assets/script.js" -o "$script_tmp"
 python3 - "$script_tmp" <<'PY'
 import json, re, sys
 text = open(sys.argv[1], encoding='utf-8').read()

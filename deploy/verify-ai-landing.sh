@@ -11,7 +11,7 @@ grep -qF 'Обучу ваших сотрудников работать с не�
 grep -qF 'Расскажите о задаче своими словами' <<<"$body" || fail 'contact section'
 pass 'landing content'
 
-for spec in /sokolov-landing-v4/assets/style.css:text/css /sokolov-landing-v4/assets/script.js:javascript; do
+for spec in /sokolov-landing-v4/assets/style.css:text/css /sokolov-landing-v4/assets/script.js:javascript /sokolov-landing-v4/assets/photo.jpg:image/jpeg; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"

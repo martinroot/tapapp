@@ -14,6 +14,7 @@ install -d -m 755 "$WEB/sokolov-landing-v4/assets"
 install -m 644 "$REPO/sokolov-landing-v4/index.html" "$WEB/promo.html"
 install -m 644 "$REPO/sokolov-landing-v4/assets/style.css" "$WEB/sokolov-landing-v4/assets/style.css"
 install -m 644 "$REPO/sokolov-landing-v4/assets/script.js" "$WEB/sokolov-landing-v4/assets/script.js"
+install -m 644 "$REPO/sokolov-landing-v4/assets/photo.jpg" "$WEB/sokolov-landing-v4/assets/photo.jpg"
 chown -R root:root "$WEB/sokolov-landing-v4" "$WEB/promo.html"
 
 echo "== 2/4 Configure nginx static/SPA routing =="
@@ -26,6 +27,7 @@ echo "== 3/4 Verify =="
 curl -fsS -o /dev/null -w 'landing: %{http_code}\n' https://tapapp.click/
 curl -sS -o /dev/null -w 'css:     %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing-v4/assets/style.css
 curl -sS -o /dev/null -w 'js:      %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing-v4/assets/script.js
+curl -sS -o /dev/null -w 'photo:   %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing-v4/assets/photo.jpg
 
 echo "== 4/4 Done =="
 echo "Sokolov AI landing v4: https://tapapp.click/"

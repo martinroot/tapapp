@@ -10,11 +10,11 @@ STAMP=$(date +%Y%m%d%H%M%S)
 
 echo "== 1/4 Backup and install landing =="
 cp -a "$WEB/promo.html" "$WEB/promo.prev-$STAMP.html"
-install -d -m 755 "$WEB/sokolov-landing/assets"
-install -m 644 "$REPO/sokolov-landing/index.html" "$WEB/promo.html"
-install -m 644 "$REPO/sokolov-landing/assets/style.css" "$WEB/sokolov-landing/assets/style.css"
-install -m 644 "$REPO/sokolov-landing/assets/script.js" "$WEB/sokolov-landing/assets/script.js"
-chown -R root:root "$WEB/sokolov-landing" "$WEB/promo.html"
+install -d -m 755 "$WEB/sokolov-landing-v2/assets"
+install -m 644 "$REPO/sokolov-landing-v2/index.html" "$WEB/promo.html"
+install -m 644 "$REPO/sokolov-landing-v2/assets/style.css" "$WEB/sokolov-landing-v2/assets/style.css"
+install -m 644 "$REPO/sokolov-landing-v2/assets/script.js" "$WEB/sokolov-landing-v2/assets/script.js"
+chown -R root:root "$WEB/sokolov-landing-v2" "$WEB/promo.html"
 
 echo "== 2/4 Configure nginx static/SPA routing =="
 cp -a "$NGINX" "$NGINX.bak-sokolov-$STAMP"
@@ -24,9 +24,9 @@ systemctl reload nginx
 
 echo "== 3/4 Verify =="
 curl -fsS -o /dev/null -w 'landing: %{http_code}\n' https://tapapp.click/
-curl -sS -o /dev/null -w 'css:     %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing/assets/style.css
-curl -sS -o /dev/null -w 'js:      %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing/assets/script.js
+curl -sS -o /dev/null -w 'css:     %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing-v2/assets/style.css
+curl -sS -o /dev/null -w 'js:      %{http_code} %{content_type}\n' https://tapapp.click/sokolov-landing-v2/assets/script.js
 
 echo "== 4/4 Done =="
-echo "Sokolov AI landing: https://tapapp.click/"
+echo "Sokolov AI landing v2: https://tapapp.click/"
 echo "Previous landing preserved as $WEB/promo.prev-$STAMP.html"

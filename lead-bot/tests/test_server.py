@@ -256,17 +256,15 @@ class RelayTest(unittest.TestCase):
         self.assertEqual(status, 200, body)
         self.assertEqual(json.loads(body), {"ok": True, "chat_id": FAKE_CHAT})
 
-    def test_save_env_preserves_owner_when_run_as_root(self):
+    def test_save_env_writes_in_place_without_rename(self):
         from unittest.mock import patch
         import server
         target = Path(self.env_path)
         target.write_text("KEEP=1\n", encoding="utf-8")
         os.chmod(target, 0o600)
-        stat = target.stat()
-        tmp = target.with_name(target.name + ".tmp")
-        with patch.object(server.os, "geteuid", return_value=0), patch.object(server.os, "chown") as chown:
+        with patch.object(server.os, "replace") as replace:
             server.save_env(self.env_path, {"KEEP": "2"})
-        chown.assert_any_call(tmp, stat.st_uid, stat.st_gid)
+        replace.assert_not_called()
         self.assertEqual(server.load_env(self.env_path)["KEEP"], "2")
 
     def test_admin_form_rejects_wrong_password(self):

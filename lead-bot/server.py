@@ -61,24 +61,13 @@ def save_env(path: str, updates: dict[str, str]) -> None:
     current = load_env(path)
     current.update({k: str(v) for k, v in updates.items()})
     target = Path(path)
-    try:
-        before = target.stat()
-        owner = (before.st_uid, before.st_gid)
-    except OSError:
-        owner = None
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_name(target.name + ".tmp")
     content = "\n".join(f"{k}={v}" for k, v in sorted(current.items())) + "\n"
-    tmp.write_text(content, encoding="utf-8")
-    os.chmod(tmp, 0o600)
-    # A root-run CLI must not leave the env file owned by root: the relay
-    # service user would then be unable to read it and all admin auth fails.
-    if owner is not None and os.geteuid() == 0:
-        try:
-            os.chown(tmp, *owner)
-        except OSError:
-            pass
-    os.replace(tmp, target)
+    # Write in place: ProtectSystem=strict allows writing an explicitly
+    # allowed file, but os.replace() needs write access to the /etc directory
+    # itself and would make the admin form return 502. Truncating the existing
+    # inode also preserves its owner when a root-run CLI updates it.
+    target.write_text(content, encoding="utf-8")
     os.chmod(target, 0o600)
 
 

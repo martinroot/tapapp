@@ -18,6 +18,8 @@ grep -qF 'mc.yandex.ru/watch/114933517' <<<"$body" || fail 'Yandex.Metrika noscr
 grep -qF 'referrer:document.referrer' <<<"$body" && fail 'unsupported referrer init option'
 grep -qF 'url:location.href' <<<"$body" && fail 'unsupported url init option'
 grep -qF 'Написать в Telegram' <<<"$body" || fail 'Telegram contact button'
+grep -qF 'href="https://t.me/martinroot"' <<<"$body" || fail 'Telegram direct profile link'
+[ "$(grep -oF 'href="https://t.me/martinroot"' <<<"$body" | wc -l)" -eq 2 ] || fail 'Telegram links count'
 grep -qF 'Написать в MAX' <<<"$body" || fail 'MAX contact button'
 grep -qF 'hero-messenger' <<<"$body" || fail 'top MAX contact button'
 grep -qF '<span>Написать в Telegram</span>' <<<"$body" || fail 'top Telegram contact button'
@@ -30,7 +32,7 @@ grep -qF 'class="hero-proof"' <<<"$body" || fail '150+ trust line'
 grep -qF 'реализованных ИИ-сценариев, инструментов, скриптов и сервисов.' <<<"$body" || fail '150+ trust copy'
 pass 'landing content'
 
-for spec in /sokolov-landing-v11/assets/style.css:text/css /sokolov-landing-v11/assets/script.js:javascript /sokolov-landing-v11/assets/photo.jpg:image/jpeg /sokolov-landing-v11/assets/telegram-logo.svg:image/svg+xml /sokolov-landing-v11/assets/max-logo.svg:image/svg+xml; do
+for spec in /sokolov-landing-v12/assets/style.css:text/css /sokolov-landing-v12/assets/script.js:javascript /sokolov-landing-v12/assets/photo.jpg:image/jpeg /sokolov-landing-v12/assets/telegram-logo.svg:image/svg+xml /sokolov-landing-v12/assets/max-logo.svg:image/svg+xml; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"
@@ -41,7 +43,7 @@ pass 'landing assets'
 
 script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
-curl -fsS "$BASE/sokolov-landing-v11/assets/script.js" -o "$script_tmp"
+curl -fsS "$BASE/sokolov-landing-v12/assets/script.js" -o "$script_tmp"
 python3 - "$script_tmp" <<'PY'
 import json, re, sys
 text = open(sys.argv[1], encoding='utf-8').read()

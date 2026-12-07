@@ -17,9 +17,11 @@ grep -qF "ym(114933517,'init'" <<<"$body" || fail 'Yandex.Metrika init'
 grep -qF 'mc.yandex.ru/watch/114933517' <<<"$body" || fail 'Yandex.Metrika noscript'
 grep -qF 'MAX — найти по номеру' <<<"$body" || fail 'MAX contact label'
 grep -qF '+7 (985) 858-49-24' <<<"$body" || fail 'MAX contact number'
+grep -qF 'class="hero-proof"' <<<"$body" || fail '150+ trust line'
+grep -qF 'реализованных ИИ-сценариев, инструментов, скриптов и сервисов.' <<<"$body" || fail '150+ trust copy'
 pass 'landing content'
 
-for spec in /sokolov-landing-v7/assets/style.css:text/css /sokolov-landing-v7/assets/script.js:javascript /sokolov-landing-v7/assets/photo.jpg:image/jpeg; do
+for spec in /sokolov-landing-v8/assets/style.css:text/css /sokolov-landing-v8/assets/script.js:javascript /sokolov-landing-v8/assets/photo.jpg:image/jpeg; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"
@@ -30,7 +32,7 @@ pass 'landing assets'
 
 script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
-curl -fsS "$BASE/sokolov-landing-v7/assets/script.js" -o "$script_tmp"
+curl -fsS "$BASE/sokolov-landing-v8/assets/script.js" -o "$script_tmp"
 python3 - "$script_tmp" <<'PY'
 import json, re, sys
 text = open(sys.argv[1], encoding='utf-8').read()

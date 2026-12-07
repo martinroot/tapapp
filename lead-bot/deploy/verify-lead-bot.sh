@@ -21,5 +21,6 @@ grep -qF 'location = /admin/lead-bot' "$REPO/deploy/crm-tapapp.conf" || fail 'ng
 if grep -qE '956916|password.*=.*[0-9]{6,}' "$BOT_DIR/admin-token-form.html"; then fail 'hardcoded password in HTML'; fi
 grep -qF "fetch('/admin/lead-bot'" "$BOT_DIR/admin-token-form.html" || fail 'admin form posts to protected endpoint'
 grep -qF 'ReadWritePaths=/etc/tapapp-lead-bot.env' "$BOT_DIR/deploy/tapapp-lead-bot.service" || fail 'systemd env path'
+grep -qF -- '-/etc/tapapp-lead-bot.env.tmp' "$BOT_DIR/deploy/tapapp-lead-bot.service" || fail 'systemd env tmp path'
 bash -n "$BOT_DIR/deploy/apply-lead-bot.sh" || fail 'deploy script syntax'
 pass 'server routes and deploy scripts'

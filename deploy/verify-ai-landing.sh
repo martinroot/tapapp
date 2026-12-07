@@ -5,14 +5,15 @@ fail(){ printf 'FAIL %s\n' "$1" >&2; exit 1; }
 pass(){ printf 'PASS %s\n' "$1"; }
 
 body=$(curl -fsS "$BASE/")
-grep -qF 'Алексей Соколов — AI и автоматизация бизнеса' <<<"$body" || fail 'new landing title on /'
-grep -qF 'Меньше рутины' <<<"$body" || fail 'hero section'
-grep -qF 'Ручной работы' <<<"$body" || fail 'problems section'
-grep -qF 'Технологии, которые' <<<"$body" || fail 'services section'
-grep -qF 'ПЕРВЫЙ ШАГ' <<<"$body" || fail 'contact section'
+grep -qF 'Внедрение AI-агентов и автоматизация бизнеса под ключ' <<<"$body" || fail 'new landing title on /'
+grep -qF 'Рынок завален студентами с курсов' <<<"$body" || fail 'approach section'
+grep -qF 'Что конкретно я могу построить' <<<"$body" || fail 'services section'
+grep -qF 'Боевой продакшн' <<<"$body" || fail 'stack section'
+grep -qF 'Как мы начнём работу за 3 шага' <<<"$body" || fail 'process section'
+grep -qF 'Хватит кормить рутину' <<<"$body" || fail 'contact section'
 pass 'landing content'
 
-for spec in /ai-landing/assets/style.css:text/css /ai-landing/assets/script.js:javascript; do
+for spec in /sokolov-landing/assets/style.css:text/css /sokolov-landing/assets/script.js:javascript; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"

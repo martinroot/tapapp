@@ -786,17 +786,42 @@ searchInput.addEventListener('input', (e) => {
 });
 
 const quickForm = document.getElementById('quickForm');
-quickForm.addEventListener('submit', (e) => {
+quickForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const task = document.getElementById('taskInput').value.trim();
   const contact = document.getElementById('contactInput').value.trim();
-  const message = `Привет, Алексей!%0AЗадача: ${encodeURIComponent(task)}%0AМой контакт: ${encodeURIComponent(contact)}`;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(`Привет, Алексей!
-Задача: ${task}
-Мой контакт: ${contact}`).catch(() => {});
+  const hint = document.getElementById('formHint');
+  const button = quickForm.querySelector('button[type="submit"]');
+
+  if (!task || !contact) {
+    hint.textContent = 'Заполните задачу и контакт для связи.';
+    return;
   }
-  window.open(`https://t.me/+79606259557?text=${message}`, '_blank', 'noopener');
+
+  hint.textContent = 'Отправляем заявку...';
+  button.disabled = true;
+
+  try {
+    const response = await fetch('/api/lead/quick', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        task,
+        contact,
+        website: (document.getElementById('websiteInput') && document.getElementById('websiteInput').value) || ''
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || 'Не удалось отправить заявку');
+    }
+    hint.textContent = 'Заявка отправлена — отвечу вам в Telegram.';
+    quickForm.reset();
+  } catch (error) {
+    hint.textContent = 'Не удалось отправить заявку. Напишите мне в Telegram или позвоните — контакты слева.';
+  } finally {
+    button.disabled = false;
+  }
 });
 
 renderCatalog();

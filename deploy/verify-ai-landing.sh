@@ -26,6 +26,8 @@ grep -qF '<span>Написать в Telegram</span>' <<<"$body" || fail 'top Tel
 [ "$(grep -oF 'hero-messenger-logo' <<<"$body" | wc -l)" -eq 2 ] || fail 'top messenger logos'
 grep -qF '+7 (985) 858-49-24' <<<"$body" || fail 'MAX contact number'
 grep -qF 'Отправить</button>' <<<"$body" || fail 'simple form submit button'
+grep -qF 'Заявка придёт мне в Telegram' <<<"$body" || fail 'form submit wording'
+if grep -qF 'Откроется Telegram с готовым сообщением' <<<"$body"; then fail 'obsolete Telegram deep-link hint'; fi
 grep -qF 'telegram-logo.svg' <<<"$body" || fail 'Telegram logo reference'
 grep -qF 'max-logo.svg' <<<"$body" || fail 'MAX logo reference'
 grep -qF 'class="hero-proof"' <<<"$body" || fail '150+ trust line'
@@ -59,6 +61,12 @@ if any('badge' in item for item in cases):
     raise SystemExit('FAIL obsolete badge-based catalog schema')
 if 'Внедрить →' in text or 'Обсудить сценарий' in text:
     raise SystemExit('FAIL obsolete implementation CTA')
+if 'api.telegram.org' in text or 'bot-token' in text.lower():
+    raise SystemExit('FAIL Telegram secret/API reference in client JS')
+if "fetch('/api/lead/quick'" not in text:
+    raise SystemExit('FAIL quick form does not POST to relay')
+if 'window.open(`https://t.me/' in text:
+    raise SystemExit('FAIL obsolete Telegram deep-link submit')
 print('PASS 100 scenarios across 10 categories')
 PY
 node --check "$script_tmp" || fail 'script.js syntax'

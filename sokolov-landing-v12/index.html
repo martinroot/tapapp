@@ -241,7 +241,8 @@
               <input type="text" id="contactInput" placeholder="@username или +7 (999) 000-00-00" required />
             </label>
             <button type="submit" class="btn btn-primary btn-block">Отправить</button>
-            <p class="form-hint" id="formHint">Откроется Telegram с готовым сообщением — останется подтвердить отправку.</p>
+            <input type="text" name="website" id="websiteInput" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="form-hint" id="formHint" role="status" aria-live="polite">Заявка придёт мне в Telegram — свяжусь с вами по указанному контакту.</p>
           </form>
         </div>
       </div>

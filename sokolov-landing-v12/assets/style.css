@@ -945,3 +945,13 @@ h2 {
   .filter-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 8px; }
   .pill { flex: 0 0 auto; }
 }
+
+/* Honeypot: bots fill it, humans never see it. */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

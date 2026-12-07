@@ -1,0 +1,20 @@
+[Unit]
+Description=TapApp quick-lead to Telegram relay
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tapapp-lead
+Group=tapapp-lead
+ExecStart=/usr/bin/python3 /opt/tapapp-lead-bot/server.py serve --env-file /etc/tapapp-lead-bot.env --host 127.0.0.1 --port 3010
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/tapapp-lead-bot.env
+
+[Install]
+WantedBy=multi-user.target

@@ -12,9 +12,14 @@ grep -qF 'Решения' <<<"$body" || fail 'navigation'
 grep -qF 'Обучу ваших сотрудников работать с нейросетями' <<<"$body" || fail 'training section'
 grep -qF 'Расскажите о задаче своими словами' <<<"$body" || fail 'contact section'
 if grep -qE '50 точек роста|Трафик и Ads|Внедрить →|Обсудить сценарий' <<<"$body"; then fail 'obsolete catalog copy'; fi
+grep -qF 'https://mc.yandex.ru/metrika/tag.js?id=114933517' <<<"$body" || fail 'Yandex.Metrika loader'
+grep -qF "ym(114933517,'init'" <<<"$body" || fail 'Yandex.Metrika init'
+grep -qF 'mc.yandex.ru/watch/114933517' <<<"$body" || fail 'Yandex.Metrika noscript'
+grep -qF 'MAX — найти по номеру' <<<"$body" || fail 'MAX contact label'
+grep -qF '+7 (985) 858-49-24' <<<"$body" || fail 'MAX contact number'
 pass 'landing content'
 
-for spec in /sokolov-landing-v6/assets/style.css:text/css /sokolov-landing-v6/assets/script.js:javascript /sokolov-landing-v6/assets/photo.jpg:image/jpeg; do
+for spec in /sokolov-landing-v7/assets/style.css:text/css /sokolov-landing-v7/assets/script.js:javascript /sokolov-landing-v7/assets/photo.jpg:image/jpeg; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"
@@ -25,7 +30,7 @@ pass 'landing assets'
 
 script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
-curl -fsS "$BASE/sokolov-landing-v6/assets/script.js" -o "$script_tmp"
+curl -fsS "$BASE/sokolov-landing-v7/assets/script.js" -o "$script_tmp"
 python3 - "$script_tmp" <<'PY'
 import json, re, sys
 text = open(sys.argv[1], encoding='utf-8').read()

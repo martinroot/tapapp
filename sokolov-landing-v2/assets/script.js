@@ -78,8 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         details ? `• Детали: ${details}` : ''
       ].filter(Boolean);
 
-      const text = lines.join('
-');
+      const text = lines.join('\n');
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).catch(() => {});
       }

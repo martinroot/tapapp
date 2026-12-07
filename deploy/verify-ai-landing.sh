@@ -21,3 +21,9 @@ for spec in /sokolov-landing-v2/assets/style.css:text/css /sokolov-landing-v2/as
   case "$ctype" in *"$want"*) ;; *) fail "$path content-type: $ctype" ;; esac
 done
 pass 'landing assets'
+
+script_tmp=$(mktemp)
+trap 'rm -f "$script_tmp"' EXIT
+curl -fsS "$BASE/sokolov-landing-v2/assets/script.js" -o "$script_tmp"
+node --check "$script_tmp" || fail 'script.js syntax'
+pass 'script syntax'

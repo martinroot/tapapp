@@ -11,10 +11,10 @@ grep -qF 'Практические сценарии внедрения' <<<"$bod
 grep -qF 'Решения' <<<"$body" || fail 'navigation'
 grep -qF 'Обучу ваших сотрудников работать с нейросетями' <<<"$body" || fail 'training section'
 grep -qF 'Расскажите о задаче своими словами' <<<"$body" || fail 'contact section'
-if grep -qE '50 точек роста|Трафик и Ads|Внедрить →' <<<"$body"; then fail 'obsolete catalog copy'; fi
+if grep -qE '50 точек роста|Трафик и Ads|Внедрить →|Обсудить сценарий' <<<"$body"; then fail 'obsolete catalog copy'; fi
 pass 'landing content'
 
-for spec in /sokolov-landing-v5/assets/style.css:text/css /sokolov-landing-v5/assets/script.js:javascript /sokolov-landing-v5/assets/photo.jpg:image/jpeg; do
+for spec in /sokolov-landing-v6/assets/style.css:text/css /sokolov-landing-v6/assets/script.js:javascript /sokolov-landing-v6/assets/photo.jpg:image/jpeg; do
   path=${spec%%:*}; want=${spec#*:}
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")
   [ "$code" = 200 ] || fail "$path -> $code"
@@ -25,7 +25,7 @@ pass 'landing assets'
 
 script_tmp=$(mktemp --suffix=.js)
 trap 'rm -f "$script_tmp"' EXIT
-curl -fsS "$BASE/sokolov-landing-v5/assets/script.js" -o "$script_tmp"
+curl -fsS "$BASE/sokolov-landing-v6/assets/script.js" -o "$script_tmp"
 python3 - "$script_tmp" <<'PY'
 import json, re, sys
 text = open(sys.argv[1], encoding='utf-8').read()
@@ -39,7 +39,7 @@ if len({item['cat'] for item in cases}) != 10:
     raise SystemExit('FAIL expected 10 scenario categories')
 if any('badge' in item for item in cases):
     raise SystemExit('FAIL obsolete badge-based catalog schema')
-if 'Внедрить →' in text:
+if 'Внедрить →' in text or 'Обсудить сценарий' in text:
     raise SystemExit('FAIL obsolete implementation CTA')
 print('PASS 100 scenarios across 10 categories')
 PY

@@ -200,8 +200,8 @@ class RelayTest(unittest.TestCase):
 
     def test_admin_form_requires_authentication(self):
         status, headers, body = self.request("GET", "/admin/lead-bot")
-        self.assertEqual(status, 401, body)
-        self.assertIn("Basic", headers.get("WWW-Authenticate", ""))
+        self.assertEqual(status, 302, body)
+        self.assertEqual(headers.get("Location"), "/admin/token-form.html")
         self.assertNotIn(FAKE_TOKEN, body)
 
     def test_admin_form_masks_existing_token(self):
@@ -270,7 +270,10 @@ class RelayTest(unittest.TestCase):
     def test_admin_form_rejects_wrong_password(self):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
         raw = base64.b64encode(b"admin:wrong").decode()
-        conn.request("GET", "/admin/lead-bot", headers={"Authorization": "Basic " + raw})
+        conn.request("POST", "/admin/lead-bot", body="", headers={
+            "Authorization": "***" + raw,
+            "Content-Type": "application/x-www-form-urlencoded",
+        })
         response = conn.getresponse()
         self.assertEqual(response.status, 401)
         response.read()

@@ -333,7 +333,12 @@ code{{background:#f1f5f9;padding:2px 6px;border-radius:4px}}
             })
 
         if path == "/admin/lead-bot":
-            if not self._require_admin(config):
+            if not self._admin_authenticated(config):
+                # A top-level 401 with WWW-Authenticate makes browsers show
+                # their native login dialog over the page. Send people to the
+                # standalone form instead; POST still returns a proper 401.
+                self._send(302, b"", "text/plain; charset=utf-8",
+                           {"Location": "/admin/token-form.html"})
                 return
             query = parse_qs(urlparse(self.path).query)
             message = "Настройки сохранены." if query.get("saved") else ""

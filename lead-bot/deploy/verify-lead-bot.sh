@@ -7,7 +7,7 @@ pass(){ printf 'PASS %s\n' "$1"; }
 
 python3 -m py_compile "$BOT_DIR/server.py" || fail 'server.py syntax'
 python3 -m unittest discover -s "$BOT_DIR/tests" -q || fail 'relay tests'
-pass 'relay tests (14 cases)'
+pass 'relay tests (15 cases)'
 
 grep -qF "fetch('/api/lead/quick'" "$REPO/sokolov-landing-v12/assets/script.js" || fail 'landing posts to relay'
 if grep -qF 'api.telegram.org' "$REPO/sokolov-landing-v12/assets/script.js"; then fail 'Telegram API in client JS'; fi

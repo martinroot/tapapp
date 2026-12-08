@@ -719,6 +719,13 @@ const pills = document.querySelectorAll('.pill');
 let currentFilter = 'all';
 let currentQuery = '';
 
+const METRIKA_ID = 114933517;
+function reachGoal(name, params) {
+  if (typeof window.ym !== 'function') return;
+  if (params) window.ym(METRIKA_ID, 'reachGoal', name, params);
+  else window.ym(METRIKA_ID, 'reachGoal', name);
+}
+
 function renderCatalog() {
   const q = currentQuery.trim().toLowerCase();
   const filtered = CASES.filter(item => {
@@ -758,6 +765,7 @@ function renderCatalog() {
       const title = card.getAttribute('data-title');
       const taskField = document.getElementById('taskInput');
       taskField.value = `Интересует внедрение: «${title}». Подскажите, как запустим под ключ?`;
+      reachGoal('select_solution', { solution: title });
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => taskField.focus(), 500);
     };
@@ -783,6 +791,14 @@ pills.forEach(pill => {
 searchInput.addEventListener('input', (e) => {
   currentQuery = e.target.value;
   renderCatalog();
+});
+
+document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+  link.addEventListener('click', () => reachGoal('phone_click'));
+});
+document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  if (!link.textContent.includes('Обсудить задачу')) return;
+  link.addEventListener('click', () => reachGoal('discuss_task'));
 });
 
 const quickForm = document.getElementById('quickForm');
@@ -816,6 +832,7 @@ quickForm.addEventListener('submit', async (e) => {
       throw new Error(result.error || 'Не удалось отправить заявку');
     }
     hint.textContent = 'Заявка отправлена — отвечу вам в Telegram.';
+    reachGoal('lead_sent');
     quickForm.reset();
   } catch (error) {
     hint.textContent = 'Не удалось отправить заявку. Напишите мне в Telegram или позвоните — контакты слева.';

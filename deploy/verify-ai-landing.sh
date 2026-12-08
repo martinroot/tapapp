@@ -67,7 +67,12 @@ if "fetch('/api/lead/quick'" not in text:
     raise SystemExit('FAIL quick form does not POST to relay')
 if 'window.open(`https://t.me/' in text:
     raise SystemExit('FAIL obsolete Telegram deep-link submit')
-print('PASS 100 scenarios across 10 categories')
+for goal in ('discuss_task', 'select_solution', 'phone_click', 'lead_sent'):
+    if f"reachGoal('{goal}'" not in text:
+        raise SystemExit(f'FAIL Metrika goal {goal} not wired')
+if "window.ym(METRIKA_ID, 'reachGoal'" not in text:
+    raise SystemExit('FAIL Metrika reachGoal call')
+print('PASS 100 scenarios across 10 categories and Metrika goals')
 PY
 node --check "$script_tmp" || fail 'script.js syntax'
 pass 'script syntax'
